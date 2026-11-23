@@ -61,6 +61,8 @@ function Navbar() {
               sx={{
                 color: "#F4BD24",
                 fontWeight: "bold",
+                fontFamily: "Arial !important",
+                whiteSpace: "nowrap",
               }}
             >
               أبو حطب

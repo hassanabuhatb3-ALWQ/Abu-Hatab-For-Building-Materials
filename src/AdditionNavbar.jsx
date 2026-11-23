@@ -21,7 +21,7 @@ function AdditionNavbar() {
         gap: 8.5,
         px: 3,
         py: 1.5,
-        backgroundColor: "white",
+        backgroundColor:" #c9ced885",
         overflowX: "auto",
         whiteSpace: "nowrap",
         boxShadow: "0 2px 6px rgba(0,0,0,0.08)",
@@ -31,13 +31,13 @@ function AdditionNavbar() {
         <Button
           key={item}
           sx={{
-            color: "#081D49",
+            color: "#1d3b4d",
             fontWeight: "bold",
             whiteSpace: "nowrap",
             borderRadius: "25px",
             px: 2,
             "&:hover": {
-              backgroundColor: "#FFF1C2",
+              backgroundColor: "#877e60",
             },
           }}
         >

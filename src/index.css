@@ -6,3 +6,19 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
 }
+
+body,
+button,
+input {
+  font-family: "Cairo", sans-serif;
+}
+
+body,
+button,
+input,
+textarea,
+.MuiTypography-root,
+.MuiButton-root,
+.MuiInputBase-root {
+  font-family: "Cairo", sans-serif !important;
+}
