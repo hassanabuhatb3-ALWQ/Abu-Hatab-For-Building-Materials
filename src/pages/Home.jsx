@@ -1,11 +1,9 @@
-
 import { Box, Typography, Button } from "@mui/material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 
 const categories = [
   { name: "العدد الصناعية والكهربائية والشحن", image: "tools.webp" },
-
-    { name: "الكهرباء والإنارة", image: "electrical.webp" },
+  { name: "الكهرباء والإنارة", image: "electrical.webp" },
   { name: "السباكة والأدوات الصحية", image: "plumbing.webp" },
   { name: "المعدات الزراعية ومناشير الحطب", image: "agriculture.webp" },
   { name: "مضخات المياه وأنظمة الضخ", image: "pumps.webp" },
@@ -136,9 +134,7 @@ const Home = () => {
               py: 1.5,
             }}
           >
-            <ShoppingCartOutlinedIcon
-              sx={{ color: "#F4BD24", fontSize: 35 }}
-            />
+            <ShoppingCartOutlinedIcon sx={{ color: "#F4BD24", fontSize: 35 }} />
 
             <Typography
               fontWeight="bold"
@@ -151,7 +147,6 @@ const Home = () => {
               تسوق حسب الأقسام
             </Typography>
           </Box>
-          
 
           <Box
             sx={{
@@ -227,177 +222,165 @@ const Home = () => {
           ))}
         </Box>
       </Box>
-      
-{/* About Abu Hatab */}
-<Box
-  dir="rtl"
-  sx={{
-    bgcolor: "#F4F6FA",
-    py: { xs: 5, md: 8 },
-    px: { xs: 3, md: 7 },
-  }}
->
-  <Box sx={{ maxWidth: 1200, mx: "auto" }}>
-    <Typography
-      sx={{
-        color: "#B17C00",
-        fontWeight: "bold",
-        mb: 1,
-      }}
-    >
-      تعرف علينا أكثر
-    </Typography>
 
-    <Typography
-      variant="h4"
-      fontWeight="bold"
-      sx={{ color: "#081D49", mb: 2 }}
-    >
-      من نحن؟
-    </Typography>
-
-    <Box
-      sx={{
-        width: 85,
-        height: 4,
-        bgcolor: "#F4BD24",
-        borderRadius: 2,
-        mb: 4,
-      }}
-    />
-
-    <Box
-      sx={{
-        display: "grid",
-        gridTemplateColumns: {
-          xs: "1fr",
-          md: "2fr 1fr",
-        },
-        gap: 4,
-        alignItems: "center",
-      }}
-    >
-      {/* Store Description */}
-      <Box>
-        <Typography
-          variant="h5"
-          fontWeight="bold"
-          sx={{ color: "#081D49", mb: 3 }}
-        >
-          محلات أبو حطب لمواد البناء
-        </Typography>
-
-        <Typography
-          sx={{
-            color: "#444",
-            lineHeight: 2.3,
-            mb: 2,
-          }}
-        >
-          من قلب مدينة إربد، وعلى مدار ما يقارب 12 عامًا،
-          بنينا اسمًا مميزًا في عالم مواد البناء ومستلزماته،
-          وأصبحنا إحدى الوجهات التجارية البارزة في
-          منطقة الشمال.
-        </Typography>
-
-        <Typography
-          sx={{
-            color: "#444",
-            lineHeight: 2.3,
-            mb: 2,
-          }}
-        >
-          نوفر تشكيلة واسعة من مواد البناء والعدد
-          والمعدات ومستلزمات التشطيب والصيانة، لتلبية
-          احتياجات منزلك وورشتك وعمارتك ومشروعك
-          السكني ومزرعتك.
-        </Typography>
-
-        <Typography
-          sx={{
-            color: "#444",
-            lineHeight: 2.3,
-            mb: 2,
-          }}
-        >
-          نؤمن أن نجاحنا الحقيقي يبدأ من ثقة زبائننا،
-          لذلك نحرص على توفير الخيارات المناسبة
-          والأسعار المنافسة، مع الاهتمام بخدمة العملاء
-          والمتابعة وخدمة ما بعد البيع.
-        </Typography>
-
-        <Typography
-          sx={{
-            color: "#081D49",
-            fontWeight: "bold",
-            mt: 3,
-          }}
-        >
-          ثقتكم رأس مالنا، ورضاكم غايتنا.
-        </Typography>
-      </Box>
-
-      {/* Experience & Values */}
       <Box
+        dir="rtl"
         sx={{
-          bgcolor: "#081D49",
-          borderRadius: 4,
-          p: { xs: 3, md: 4 },
-          textAlign: "center",
-          color: "white",
-          border: "2px solid #F4BD24",
+          bgcolor: "#F4F6FA",
+          py: { xs: 5, md: 8 },
+          px: { xs: 3, md: 7 },
         }}
       >
-        <Typography
-          sx={{
-            color: "#F4BD24",
-            fontSize: { xs: 50, md: 40 },
-            fontWeight: "bold",
-            lineHeight: 1.2,
-          }}
-        >
-          +12
-        </Typography>
+        <Box sx={{ maxWidth: 1200, mx: "auto" }}>
+          <Typography
+            sx={{
+              color: "#B17C00",
+              fontWeight: "bold",
+              mb: 1,
+            }}
+          >
+            تعرف علينا أكثر
+          </Typography>
 
-        <Typography
-          variant="h6"
-          fontWeight="bold"
-          sx={{ mb: 3 }}
-        >
-          عامًا من الثقة والعطاء
-        </Typography>
+          <Typography
+            variant="h4"
+            fontWeight="bold"
+            sx={{ color: "#081D49", mb: 2 }}
+          >
+            من نحن؟
+          </Typography>
 
-        <Box
-          sx={{
-            height: 1,
-            bgcolor: "#ffffff44",
-            mb: 3,
-          }}
-        />
+          <Box
+            sx={{
+              width: 85,
+              height: 4,
+              bgcolor: "#F4BD24",
+              borderRadius: 2,
+              mb: 4,
+            }}
+          />
 
-        <Typography
-          variant="h5"
-          fontWeight="bold"
-          sx={{
-            color: "#F4BD24",
-            mb: 2,
-            lineHeight: 1.8,
-          }}
-        >
-          البيع الكثير
-          <br />
-          والربح القليل
-        </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                md: "2fr 1fr",
+              },
+              gap: 4,
+              alignItems: "center",
+            }}
+          >
+            <Box>
+              <Typography
+                variant="h5"
+                fontWeight="bold"
+                sx={{ color: "#081D49", mb: 3 }}
+              >
+                محلات أبو حطب لمواد البناء
+              </Typography>
 
-        <Typography sx={{ lineHeight: 2 }}>
-          مبدأ نعتز به، وعلاقة طويلة الأمد
-          نسعى لبنائها مع كل زبون.
-        </Typography>
+              <Typography
+                sx={{
+                  color: "#444",
+                  lineHeight: 2.3,
+                  mb: 2,
+                }}
+              >
+                من قلب مدينة إربد، وعلى مدار ما يقارب 12 عامًا، بنينا اسمًا
+                مميزًا في عالم مواد البناء ومستلزماته، وأصبحنا إحدى الوجهات
+                التجارية البارزة في منطقة الشمال.
+              </Typography>
+
+              <Typography
+                sx={{
+                  color: "#444",
+                  lineHeight: 2.3,
+                  mb: 2,
+                }}
+              >
+                نوفر تشكيلة واسعة من مواد البناء والعدد والمعدات ومستلزمات
+                التشطيب والصيانة، لتلبية احتياجات منزلك وورشتك وعمارتك ومشروعك
+                السكني ومزرعتك.
+              </Typography>
+
+              <Typography
+                sx={{
+                  color: "#444",
+                  lineHeight: 2.3,
+                  mb: 2,
+                }}
+              >
+                نؤمن أن نجاحنا الحقيقي يبدأ من ثقة زبائننا، لذلك نحرص على توفير
+                الخيارات المناسبة والأسعار المنافسة، مع الاهتمام بخدمة العملاء
+                والمتابعة وخدمة ما بعد البيع.
+              </Typography>
+
+              <Typography
+                sx={{
+                  color: "#081D49",
+                  fontWeight: "bold",
+                  mt: 3,
+                }}
+              >
+                ثقتكم رأس مالنا، ورضاكم غايتنا.
+              </Typography>
+            </Box>
+            
+            <Box
+              sx={{
+                bgcolor: "#081D49",
+                borderRadius: 4,
+                p: { xs: 3, md: 4 },
+                textAlign: "center",
+                color: "white",
+                border: "2px solid #F4BD24",
+              }}
+            >
+              <Typography
+                sx={{
+                  color: "#F4BD24",
+                  fontSize: { xs: 50, md: 40 },
+                  fontWeight: "bold",
+                  lineHeight: 1.2,
+                }}
+              >
+                +12
+              </Typography>
+
+              <Typography variant="h6" fontWeight="bold" sx={{ mb: 3 }}>
+                عامًا من الثقة والعطاء
+              </Typography>
+
+              <Box
+                sx={{
+                  height: 1,
+                  bgcolor: "#ffffff44",
+                  mb: 3,
+                }}
+              />
+
+              <Typography
+                variant="h5"
+                fontWeight="bold"
+                sx={{
+                  color: "#F4BD24",
+                  mb: 2,
+                  lineHeight: 1.8,
+                }}
+              >
+                البيع الكثير
+                <br />
+                والربح القليل
+              </Typography>
+
+              <Typography sx={{ lineHeight: 2 }}>
+                مبدأ نعتز به، وعلاقة طويلة الأمد نسعى لبنائها مع كل زبون.
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
       </Box>
-    </Box>
-  </Box>
-</Box>
-
     </>
   );
 };
