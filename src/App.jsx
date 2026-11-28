@@ -7,25 +7,29 @@ import Home from "./pages/Home";
 import Footer from "./Footer";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+
 import AuthProvider from "./context/AuthContext";
+import UsersProvider from "./context/UsersContext";
 
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
+      <UsersProvider>
+        <AuthProvider>
 
-        <Navbar />
-        <AdditionNavbar />
+          <Navbar />
+          <AdditionNavbar />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-        </Routes>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Routes>
 
-        <Footer />
+          <Footer />
 
-      </AuthProvider>
+        </AuthProvider>
+      </UsersProvider>
     </BrowserRouter>
   );
 }
