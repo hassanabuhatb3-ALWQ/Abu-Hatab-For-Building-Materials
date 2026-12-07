@@ -1,19 +1,11 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useUsers from "../Hooks/useUsers";
 import useAuth from "../Hooks/useAuth";
 
-import {
-  Box,
-  Paper,
-  Typography,
-  TextField,
-  Button
-} from "@mui/material";
+import { Box, Paper, Typography, TextField, Button } from "@mui/material";
 
 function Login() {
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -26,9 +18,7 @@ function Login() {
     e.preventDefault();
 
     const foundUser = users.find(
-      (user) =>
-        user.email === email &&
-        user.password === password
+      (user) => user.email === email && user.password === password,
     );
 
     if (!foundUser) {
@@ -39,10 +29,14 @@ function Login() {
     login({
       name: foundUser.name,
       email: foundUser.email,
-      role: foundUser.role
+      role: foundUser.role,
     });
 
-    navigate("/");
+    if (foundUser.role === "admin") {
+      navigate("/dashboard");
+    } else {
+      navigate("/");
+    }
   }
 
   return (
@@ -53,7 +47,7 @@ function Login() {
         justifyContent: "center",
         alignItems: "center",
         backgroundColor: "#F2F4F8",
-        p: 2
+        p: 2,
       }}
     >
       <Paper
@@ -61,7 +55,7 @@ function Login() {
           width: "100%",
           maxWidth: 400,
           p: 4,
-          borderRadius: 3
+          borderRadius: 3,
         }}
       >
         <Typography
@@ -75,7 +69,6 @@ function Login() {
         </Typography>
 
         <Box component="form" onSubmit={handleLogin}>
-
           <TextField
             label="Email"
             type="email"
@@ -103,7 +96,7 @@ function Login() {
             sx={{
               mt: 3,
               backgroundColor: "#081D49",
-              color: "#F4BD24"
+              color: "#F4BD24",
             }}
           >
             Login
@@ -116,7 +109,6 @@ function Login() {
           >
             Don't have an account? Register
           </Button>
-
         </Box>
       </Paper>
     </Box>

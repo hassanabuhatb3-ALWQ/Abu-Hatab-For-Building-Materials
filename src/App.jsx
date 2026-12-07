@@ -1,5 +1,4 @@
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./Navbar";
 import AdditionNavbar from "./AdditionNavbar";
@@ -7,27 +6,58 @@ import Home from "./pages/Home";
 import Footer from "./Footer";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
 
 import AuthProvider from "./context/AuthContext";
 import UsersProvider from "./context/UsersContext";
+import ProductsProvider from "./context/ProductsContext";
+
+import ProtectedRoute from "./ProtectedRoute";
+
+import Products from "./pages/Products";
+
+function AppContent() {
+  const location = useLocation();
+
+  const isDashboard = location.pathname === "/dashboard";
+
+  return (
+    <>
+      {!isDashboard && <Navbar />}
+
+      {!isDashboard && <AdditionNavbar />}
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Register />} />
+        <Route path="/products" element={<Products />} />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+
+      {!isDashboard && <Footer />}
+    </>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
       <UsersProvider>
         <AuthProvider>
-
-          <Navbar />
-          <AdditionNavbar />
-
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-          </Routes>
-
-          <Footer />
-
+          <ProductsProvider>
+            <AppContent />
+          </ProductsProvider>
         </AuthProvider>
       </UsersProvider>
     </BrowserRouter>
