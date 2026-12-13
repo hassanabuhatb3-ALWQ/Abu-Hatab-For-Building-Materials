@@ -12,7 +12,6 @@ import useAuth from "../Hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 
 function AdminSidebar() {
-
   const { logout } = useAuth();
   const navigate = useNavigate();
 
@@ -44,24 +43,16 @@ function AdminSidebar() {
       }}
     >
       <Box sx={{ textAlign: "center", py: 2 }}>
-        <Typography
-          variant="h5"
-          sx={{ color: "#F4BD24", fontWeight: "bold" }}
-        >
+        <Typography variant="h5" sx={{ color: "#F4BD24", fontWeight: "bold" }}>
           ABU HATAB
         </Typography>
 
-        <Typography variant="body2">
-          Building Materials
-        </Typography>
+        <Typography variant="body2">Building Materials</Typography>
       </Box>
 
       <Divider sx={{ borderColor: "#ffffff30", my: 2 }} />
 
-      <Typography
-        variant="caption"
-        sx={{ color: "#9CAECF", mb: 2 }}
-      >
+      <Typography variant="caption" sx={{ color: "#9CAECF", mb: 2 }}>
         MANAGEMENT
       </Typography>
 
@@ -71,12 +62,9 @@ function AdminSidebar() {
           startIcon={item.icon}
           sx={{
             justifyContent: "flex-start",
-            color: item.name === "Dashboard"
-              ? "#081D49"
-              : "white",
-            backgroundColor: item.name === "Dashboard"
-              ? "#F4BD24"
-              : "transparent",
+            color: item.name === "Dashboard" ? "#081D49" : "white",
+            backgroundColor:
+              item.name === "Dashboard" ? "#F4BD24" : "transparent",
             textTransform: "none",
             mb: 1,
             p: 1.5,

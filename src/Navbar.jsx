@@ -22,14 +22,19 @@ import GridViewIcon from "@mui/icons-material/GridView";
 import { useState } from "react";
 import useAuth from "./Hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-
+import useCart from "./Hooks/useCart";
+import Badge from "@mui/material/Badge";
+import { categories } from "./data/categories";
+import SupportDialog from "./components/SupportDialog";
 function Navbar() {
   const [anchorEl, setAnchorEl] = useState(null);
+  const [search, setSearch] = useState("");
+const [supportOpen, setSupportOpen] = useState(false);
   const open = Boolean(anchorEl);
 
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-
+  const { totalQuantity } = useCart();
   const handleOpen = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -43,7 +48,14 @@ function Navbar() {
     navigate("/");
   }
 
+  function handleSearch() {
+    if (search.trim()) {
+      navigate(`/products?search=${encodeURIComponent(search.trim())}`);
+    }
+  }
+
   return (
+    
     <AppBar position="static" sx={{ backgroundColor: "#081D49" }}>
       <Toolbar
         dir="rtl"
@@ -57,8 +69,6 @@ function Navbar() {
           px: 3,
         }}
       >
-        {/* Logo */}
-
         <Box
           dir="rtl"
           sx={{
@@ -98,17 +108,24 @@ function Navbar() {
           </Box>
         </Box>
 
-        {/* Search */}
-
         <TextField
           placeholder="ابحث عن منتج..."
           variant="outlined"
           size="small"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleSearch();
+            }
+          }}
           slotProps={{
             input: {
               startAdornment: (
                 <InputAdornment position="start">
                   <IconButton
+                    onClick={handleSearch}
+                    aria-label="بحث"
                     sx={{
                       backgroundColor: "#F4BD24",
                       color: "white",
@@ -140,22 +157,33 @@ function Navbar() {
           }}
         />
 
-        {/* Shopping Cart */}
-
         <Box
+          onClick={() => navigate("/cart")}
           sx={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
+            cursor: "pointer",
+            gap: 0.5,
           }}
         >
-          <ShoppingCartOutlinedIcon
+          <Badge
+            badgeContent={totalQuantity}
             sx={{
-              color: "#F4BD24",
-              fontSize: 25,
-              cursor: "pointer",
+              "& .MuiBadge-badge": {
+                backgroundColor: "#F4BD24",
+                color: "#081D49",
+                fontWeight: "bold",
+              },
             }}
-          />
+          >
+            <ShoppingCartOutlinedIcon
+              sx={{
+                color: "#F4BD24",
+                fontSize: 28,
+              }}
+            />
+          </Badge>
 
           <Typography
             sx={{
@@ -168,8 +196,6 @@ function Navbar() {
             السلة
           </Typography>
         </Box>
-
-        {/* Login and Logout */}
 
         {user ? (
           <Button
@@ -216,8 +242,6 @@ function Navbar() {
           </Button>
         )}
 
-        {/* Location */}
-
         <Button
           href="https://maps.app.goo.gl/skC79pVxGBpWQxs49"
           target="_blank"
@@ -247,24 +271,21 @@ function Navbar() {
           </Box>
         </Button>
 
-        {/* Customer Support */}
-
-        <Button
-          sx={{
-            color: "white",
-            display: "flex",
-            flexDirection: "column",
-            gap: 0.5,
-            fontSize: 13,
-            fontWeight: "bold",
-            whiteSpace: "nowrap",
-          }}
-        >
-          <TipsAndUpdatesIcon sx={{ fontSize: 28, color: "#F4BD24" }} />
-          احكيلنا مشكلتك
-        </Button>
-
-        {/* Offers */}
+       <Button
+  onClick={() => setSupportOpen(true)}
+  sx={{
+    color: "white",
+    display: "flex",
+    flexDirection: "column",
+    gap: 0.5,
+    fontSize: 13,
+    fontWeight: "bold",
+    whiteSpace: "nowrap",
+  }}
+>
+  <TipsAndUpdatesIcon sx={{ fontSize: 28, color: "#F4BD24" }} />
+  احكيلنا مشكلتك
+</Button>
 
         <Button
           sx={{
@@ -280,8 +301,6 @@ function Navbar() {
           <LocalOfferOutlinedIcon sx={{ fontSize: 28, color: "#F4BD24" }} />
           العروض والخصومات
         </Button>
-
-        {/* Categories */}
 
         <Button
           onClick={handleOpen}
@@ -299,103 +318,87 @@ function Navbar() {
           الأقسام
         </Button>
 
-        <Menu
-          anchorEl={anchorEl}
-          open={open}
-          onClose={handleClose}
-          slotProps={{
-            paper: {
-              sx: {
-                width: 550,
-                maxWidth: "95vw",
-                borderRadius: 3,
-                mt: 1,
-                borderTop: "4px solid #F4BD24",
-                boxShadow: "0 15px 40px rgba(0,0,0,0.2)",
-              },
-            },
+      
+<Menu
+  anchorEl={anchorEl}
+  open={open}
+  onClose={handleClose}
+  slotProps={{
+    paper: {
+      sx: {
+        width: 550,
+        maxWidth: "95vw",
+        borderRadius: 3,
+        mt: 1,
+        borderTop: "4px solid #F4BD24",
+        boxShadow: "0 15px 40px rgba(0,0,0,0.2)",
+      },
+    },
+  }}
+>
+  <Box
+    sx={{
+      display: "grid",
+      gridTemplateColumns: {
+        xs: "1fr",
+        sm: "repeat(2, 1fr)",
+      },
+      gap: 2,
+      p: 3,
+      direction: "rtl",
+    }}
+  >
+    {categories.map((category) => (
+      <MenuItem
+        key={category.name}
+        onClick={() => {
+          handleClose();
+          navigate(
+            `/products?category=${encodeURIComponent(category.name)}`
+          );
+        }}
+        sx={{
+          p: 2,
+          gap: 2,
+          borderRadius: 2,
+          backgroundColor: "#F7F9FC",
+          border: "1px solid #E5EAF2",
+          whiteSpace: "normal",
+          "&:hover": {
+            backgroundColor: "#FFF1C2",
+          },
+        }}
+      >
+        <Box
+          component="img"
+          src={`/${category.image}`}
+          alt={category.name}
+          sx={{
+            width: 55,
+            height: 55,
+            objectFit: "contain",
+          }}
+        />
+
+        <Typography
+          sx={{
+            color: "#081D49",
+            fontWeight: "bold",
+            fontSize: 14,
           }}
         >
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "1fr",
-                sm: "repeat(2, 1fr)",
-              },
-              gap: 2,
-              p: 3,
-              direction: "rtl",
-            }}
-          >
-            {[
-              {
-                title: "العدد الكهربائية والشحن",
-                items: ["درلات", "صواريخ", "مناشير"],
-              },
-              {
-                title: "السباكة",
-                items: ["خلاطات", "مواسير", "مستلزمات السباكة"],
-              },
-              {
-                title: "الإنارة والكهرباء",
-                items: ["كشافات", "لمبات", "إنارة شمسية"],
-              },
-              {
-                title: "المعدات الزراعية",
-                items: ["حراثات", "مناشير حطب", "معدات قطف الزيتون"],
-              },
-              {
-                title: "الدهان والعزل",
-                items: ["الالوان", "الانواع"],
-              },
-              {
-                title: "مستلزمات الحداده والنجاره",
-                items: ["البراغي", "ايادي ابواب"],
-              },
-            ].map((category) => (
-              <Box
-                key={category.title}
-                sx={{
-                  p: 2,
-                  borderRadius: 2,
-                  backgroundColor: "#F7F9FC",
-                  border: "1px solid #E5EAF2",
-                }}
-              >
-                <Typography
-                  sx={{
-                    color: "#081D49",
-                    fontWeight: "bold",
-                    mb: 1,
-                    borderBottom: "2px solid #F4BD24",
-                    pb: 1,
-                  }}
-                >
-                  {category.title}
-                </Typography>
+          {category.name}
+        </Typography>
+      </MenuItem>
+    ))}
+  </Box>
+</Menu>
 
-                {category.items.map((item) => (
-                  <MenuItem
-                    key={item}
-                    onClick={handleClose}
-                    sx={{
-                      borderRadius: 1,
-                      fontSize: 14,
-                      "&:hover": {
-                        backgroundColor: "#FFF1C2",
-                        color: "#081D49",
-                      },
-                    }}
-                  >
-                    {item}
-                  </MenuItem>
-                ))}
-              </Box>
-            ))}
-          </Box>
-        </Menu>
       </Toolbar>
+      <SupportDialog
+  open={supportOpen}
+  handleClose={() => setSupportOpen(false)}
+/>
     </AppBar>
   );
 }

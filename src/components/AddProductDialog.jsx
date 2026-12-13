@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import {
   Box,
   Dialog,
@@ -8,13 +7,14 @@ import {
   DialogActions,
   TextField,
   Button,
+  MenuItem,
 } from "@mui/material";
 
+import { categories } from "../data/categories";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import useProducts from "../Hooks/useProducts";
 
 function AddProductDialog({ open, handleClose }) {
-
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
@@ -76,12 +76,7 @@ function AddProductDialog({ open, handleClose }) {
   }
 
   return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      fullWidth
-      maxWidth="sm"
-    >
+    <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
       <DialogTitle
         sx={{
           color: "#081D49",
@@ -92,8 +87,6 @@ function AddProductDialog({ open, handleClose }) {
       </DialogTitle>
 
       <DialogContent>
-
-
         <Box
           sx={{
             border: "2px dashed #CBD5E1",
@@ -138,7 +131,6 @@ function AddProductDialog({ open, handleClose }) {
           </Button>
         </Box>
 
-
         <TextField
           label="Product Name"
           value={name}
@@ -147,15 +139,20 @@ function AddProductDialog({ open, handleClose }) {
           margin="normal"
         />
 
-
         <TextField
+          select
           label="Category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           fullWidth
           margin="normal"
-        />
-
+        >
+          {categories.map((item) => (
+            <MenuItem key={item.name} value={item.name}>
+              {item.name}
+            </MenuItem>
+          ))}
+        </TextField>
 
         <TextField
           label="Price (JD)"
@@ -166,7 +163,6 @@ function AddProductDialog({ open, handleClose }) {
           margin="normal"
         />
 
-
         <TextField
           label="Stock Quantity"
           type="number"
@@ -175,11 +171,9 @@ function AddProductDialog({ open, handleClose }) {
           fullWidth
           margin="normal"
         />
-
       </DialogContent>
 
       <DialogActions sx={{ p: 3 }}>
-
         <Button
           onClick={handleClose}
           sx={{
@@ -202,7 +196,6 @@ function AddProductDialog({ open, handleClose }) {
         >
           Add Product
         </Button>
-
       </DialogActions>
     </Dialog>
   );

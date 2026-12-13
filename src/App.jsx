@@ -15,7 +15,9 @@ import ProductsProvider from "./context/ProductsContext";
 import ProtectedRoute from "./ProtectedRoute";
 
 import Products from "./pages/Products";
-
+import ProductDetails from "./pages/ProductDetails";
+import CartProvider from "./context/CartContext";
+import Cart from "./pages/Cart";
 function AppContent() {
   const location = useLocation();
 
@@ -34,7 +36,8 @@ function AppContent() {
 
         <Route path="/register" element={<Register />} />
         <Route path="/products" element={<Products />} />
-
+        <Route path="/products/:id" element={<ProductDetails />} />
+        <Route path="/cart" element={<Cart />} />
         <Route
           path="/dashboard"
           element={
@@ -56,7 +59,9 @@ function App() {
       <UsersProvider>
         <AuthProvider>
           <ProductsProvider>
-            <AppContent />
+            <CartProvider>
+              <AppContent />
+            </CartProvider>
           </ProductsProvider>
         </AuthProvider>
       </UsersProvider>

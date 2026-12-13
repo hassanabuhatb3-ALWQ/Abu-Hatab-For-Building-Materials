@@ -1,18 +1,12 @@
+
 import { Box, Typography, Button } from "@mui/material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-
-const categories = [
-  { name: "العدد الصناعية والكهربائية والشحن", image: "tools.webp" },
-  { name: "الكهرباء والإنارة", image: "electrical.webp" },
-  { name: "السباكة والأدوات الصحية", image: "plumbing.webp" },
-  { name: "المعدات الزراعية ومناشير الحطب", image: "agriculture.webp" },
-  { name: "مضخات المياه وأنظمة الضخ", image: "pumps.webp" },
-  { name: "الدهانات والديكور والعزل", image: "paints.webp" },
-  { name: "لوازم الحدادين والنجارين", image: "workshop.webp" },
-  { name: "مستلزمات المسابح والنوافير", image: "pools.webp" },
-];
-
+import { useNavigate } from "react-router-dom";
+import { categories } from "../data/categories";
 const Home = () => {
+
+  const navigate = useNavigate();
+
   return (
     <>
       <Box
@@ -50,6 +44,7 @@ const Home = () => {
 
           <Button
             variant="contained"
+            onClick={() => navigate("/products")}
             sx={{
               bgcolor: "#F4BD24",
               color: "#081D49",
@@ -134,7 +129,9 @@ const Home = () => {
               py: 1.5,
             }}
           >
-            <ShoppingCartOutlinedIcon sx={{ color: "#F4BD24", fontSize: 35 }} />
+            <ShoppingCartOutlinedIcon
+              sx={{ color: "#F4BD24", fontSize: 35 }}
+            />
 
             <Typography
               fontWeight="bold"
@@ -173,6 +170,11 @@ const Home = () => {
           {categories.map((category) => (
             <Box
               key={category.name}
+              onClick={() =>
+                navigate(
+                  `/products?category=${encodeURIComponent(category.name)}`
+                )
+              }
               sx={{
                 border: "2px solid #F4BD24",
                 borderRadius: 3,
@@ -326,7 +328,7 @@ const Home = () => {
                 ثقتكم رأس مالنا، ورضاكم غايتنا.
               </Typography>
             </Box>
-            
+
             <Box
               sx={{
                 bgcolor: "#081D49",
@@ -348,7 +350,11 @@ const Home = () => {
                 +12
               </Typography>
 
-              <Typography variant="h6" fontWeight="bold" sx={{ mb: 3 }}>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                sx={{ mb: 3 }}
+              >
                 عامًا من الثقة والعطاء
               </Typography>
 

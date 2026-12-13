@@ -1,15 +1,37 @@
+
 import {
   Box,
   Container,
   Typography,
+  Button,
 } from "@mui/material";
 
+import { useSearchParams, useNavigate } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import useProducts from "../Hooks/useProducts";
 
 function Products() {
 
   const { products } = useProducts();
+
+  const [searchParams] = useSearchParams();
+
+  const navigate = useNavigate();
+
+  const category = searchParams.get("category");
+
+  const search = searchParams.get("search") || "";
+
+  const filteredProducts = products.filter((product) => {
+
+    const matchesCategory =
+      !category || product.category === category;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <Box
@@ -31,17 +53,61 @@ function Products() {
             mb: 2,
           }}
         >
-          منتجاتنا
+          {search
+            ? `نتائج البحث عن: ${search}`
+            : category || "منتجاتنا"}
         </Typography>
 
         <Typography
           sx={{
             color: "gray",
             textAlign: "center",
+            mb: 3,
+          }}
+        >
+          تسوق منتجات محلات أبو حطب لمواد البناء
+        </Typography>
+
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: 2,
             mb: 5,
           }}
         >
-          تسوق جميع منتجات محلات أبو حطب لمواد البناء
+          <Button
+            variant="contained"
+            onClick={() => navigate("/products")}
+            sx={{
+              bgcolor: "#F4BD24",
+              color: "#081D49",
+              fontWeight: "bold",
+            }}
+          >
+            جميع المنتجات
+          </Button>
+
+          <Button
+            variant="outlined"
+            onClick={() => navigate("/")}
+            sx={{
+              color: "#081D49",
+              borderColor: "#081D49",
+            }}
+          >
+            العودة للأقسام
+          </Button>
+        </Box>
+
+        <Typography
+          sx={{
+            color: "gray",
+            mb: 3,
+          }}
+        >
+          عدد المنتجات: {filteredProducts.length}
         </Typography>
 
         <Box
@@ -56,17 +122,15 @@ function Products() {
             gap: 3,
           }}
         >
-
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
             />
           ))}
-
         </Box>
 
-        {products.length === 0 && (
+        {filteredProducts.length === 0 && (
           <Typography
             sx={{
               textAlign: "center",
@@ -74,7 +138,9 @@ function Products() {
               mt: 5,
             }}
           >
-            لا توجد منتجات متوفرة حاليًا
+            {search
+              ? "لا توجد منتجات مطابقة للبحث"
+              : "لا توجد منتجات متوفرة حاليًا"}
           </Typography>
         )}
 
