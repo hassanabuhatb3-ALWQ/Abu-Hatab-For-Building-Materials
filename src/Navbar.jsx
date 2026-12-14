@@ -26,8 +26,7 @@ import useAuth from "./Hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import useCart from "./Hooks/useCart";
 import { categories } from "./data/categories";
-import SupportDialog from "./components/SupportDialog";
-
+import Support from "./components/Support";
 function Navbar() {
   const [anchorEl, setAnchorEl] = useState(null);
   const [search, setSearch] = useState("");
@@ -487,10 +486,10 @@ function Navbar() {
         </Menu>
       </Toolbar>
 
-      <SupportDialog
-        open={supportOpen}
-        handleClose={() => setSupportOpen(false)}
-      />
+    <Support
+  open={supportOpen}
+  handleClose={() => setSupportOpen(false)}
+/>
     </AppBar>
   );
 }

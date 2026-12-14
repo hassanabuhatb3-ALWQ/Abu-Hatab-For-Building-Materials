@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import {
@@ -18,9 +19,9 @@ import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 
-import AddProductDialog from "./AddProductDialog";
-import EditProductDialog from "./EditProduct";
-import DeleteProductDialog from "./DeleteProductDialog";
+import AddProduct from "./AddProduct";
+import EditProduct from "./EditProduct";
+import DeleteProduct from "./DeleteProduct";
 
 import useProducts from "../Hooks/useProducts";
 
@@ -192,15 +193,18 @@ function ProductsTable() {
         </Table>
       </TableContainer>
 
-      <AddProductDialog open={open} handleClose={handleClose} />
+      <AddProduct
+        open={open}
+        handleClose={handleClose}
+      />
 
-      <EditProductDialog
+      <EditProduct
         open={editOpen}
         handleClose={handleEditClose}
         product={selectedProduct}
       />
 
-      <DeleteProductDialog
+      <DeleteProduct
         open={deleteOpen}
         handleClose={handleDeleteClose}
         product={selectedProduct}

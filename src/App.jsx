@@ -21,11 +21,13 @@ import CartProvider from "./context/CartContext";
 import Cart from "./pages/Cart";
 import Offers from "./pages/Offers";
 import ScrollToTop from "./components/ScrollToTop";
-
+import CategoriesProvider from "./context/CategoriesContext";
 function AppContent() {
   const location = useLocation();
 
-  const isDashboard = location.pathname === "/dashboard";
+  const isDashboard =
+  location.pathname === "/dashboard" ||
+  location.pathname.startsWith("/dashboard/");
 
   return (
     <>
@@ -49,7 +51,7 @@ function AppContent() {
         <Route path="/offers" element={<Offers />} />
 
         <Route
-          path="/dashboard"
+          path="/dashboard/*"
           element={
             <ProtectedRoute>
               <Dashboard />
@@ -70,9 +72,11 @@ function App() {
       <UsersProvider>
         <AuthProvider>
           <ProductsProvider>
-            <CartProvider>
-              <AppContent />
-            </CartProvider>
+            <CategoriesProvider>
+              <CartProvider>
+                <AppContent />
+              </CartProvider>
+            </CategoriesProvider>
           </ProductsProvider>
         </AuthProvider>
       </UsersProvider>

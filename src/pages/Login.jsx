@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useUsers from "../Hooks/useUsers";
@@ -18,7 +19,9 @@ function Login() {
     e.preventDefault();
 
     const foundUser = users.find(
-      (user) => user.email === email && user.password === password,
+      (user) =>
+        user.email.toLowerCase() === email.trim().toLowerCase() &&
+        user.password === password
     );
 
     if (!foundUser) {
@@ -32,7 +35,10 @@ function Login() {
       role: foundUser.role,
     });
 
-    if (foundUser.role === "admin") {
+    if (
+      foundUser.role === "admin" ||
+      foundUser.role === "employee"
+    ) {
       navigate("/dashboard");
     } else {
       navigate("/");

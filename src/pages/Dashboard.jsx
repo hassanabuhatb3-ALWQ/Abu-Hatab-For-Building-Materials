@@ -1,11 +1,13 @@
 
 import { Box, Typography, Drawer, IconButton } from "@mui/material";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 
 import AdminSidebar from "../components/AdminSidebar";
 import AdminTopbar from "../components/AdminTopbar";
 import StatisticsCard from "../components/StatisticsCard";
 import ProductsTable from "../components/ProductsTable";
+import UsersTable from "../components/UsersTable";
 
 import useAuth from "../Hooks/useAuth";
 import useProducts from "../Hooks/useProducts";
@@ -22,15 +24,25 @@ function Dashboard() {
   const { products } = useProducts();
   const { users } = useUsers();
 
+  const location = useLocation();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const customers = users.filter((user) => user.role === "user");
+  const isAdmin = user?.role === "admin";
+
+  const customers = users.filter(
+    (user) => user.role === "user"
+  );
 
   const categories = [
-    ...new Set(products.map((product) => product.category).filter(Boolean)),
+    ...new Set(
+      products.map((product) => product.category).filter(Boolean)
+    ),
   ];
 
-  const lowStock = products.filter((product) => product.stock <= 5);
+  const lowStock = products.filter(
+    (product) => product.stock <= 5
+  );
 
   return (
     <Box
@@ -60,7 +72,9 @@ function Dashboard() {
           },
         }}
       >
-        <AdminSidebar />
+        <AdminSidebar
+          handleClose={() => setSidebarOpen(false)}
+        />
       </Drawer>
 
       <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -113,7 +127,9 @@ function Dashboard() {
               gridTemplateColumns: {
                 xs: "repeat(2, minmax(0, 1fr))",
                 sm: "repeat(2, minmax(0, 1fr))",
-                lg: "repeat(4, minmax(0, 1fr))",
+                lg: isAdmin
+                  ? "repeat(4, minmax(0, 1fr))"
+                  : "repeat(3, minmax(0, 1fr))",
               },
               gap: { xs: 1.5, md: 3 },
             }}
@@ -132,12 +148,14 @@ function Dashboard() {
               color="#B68B00"
             />
 
-            <StatisticsCard
-              title="Customers"
-              value={customers.length}
-              icon={<PeopleIcon />}
-              color="#15803D"
-            />
+            {isAdmin && (
+              <StatisticsCard
+                title="Customers"
+                value={customers.length}
+                icon={<PeopleIcon />}
+                color="#15803D"
+              />
+            )}
 
             <StatisticsCard
               title="Low Stock"
@@ -153,7 +171,18 @@ function Dashboard() {
               overflowX: "auto",
             }}
           >
-            <ProductsTable />
+            {location.pathname === "/dashboard" && (
+              <ProductsTable />
+            )}
+
+            {location.pathname === "/dashboard/products" && (
+              <ProductsTable />
+            )}
+
+            {isAdmin &&
+              location.pathname === "/dashboard/users" && (
+                <UsersTable />
+              )}
           </Box>
         </Box>
       </Box>

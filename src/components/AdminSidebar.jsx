@@ -1,3 +1,4 @@
+
 import { Box, Typography, Button, Divider } from "@mui/material";
 
 import DashboardIcon from "@mui/icons-material/Dashboard";
@@ -6,33 +7,80 @@ import CategoryIcon from "@mui/icons-material/Category";
 import WarehouseIcon from "@mui/icons-material/Warehouse";
 import PeopleIcon from "@mui/icons-material/People";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import LogoutIcon from "@mui/icons-material/Logout";
 
 import useAuth from "../Hooks/useAuth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
-function AdminSidebar() {
-  const { logout } = useAuth();
+function AdminSidebar({ handleClose }) {
+  const { user, logout } = useAuth();
+
   const navigate = useNavigate();
+  const location = useLocation();
 
   const menuItems = [
-    { name: "Dashboard", icon: <DashboardIcon /> },
-    { name: "Products", icon: <InventoryIcon /> },
-    { name: "Categories", icon: <CategoryIcon /> },
-    { name: "Inventory", icon: <WarehouseIcon /> },
-    { name: "Customers", icon: <PeopleIcon /> },
-    { name: "Orders", icon: <ShoppingCartIcon /> },
+    {
+      name: "Dashboard",
+      icon: <DashboardIcon />,
+      path: "/dashboard",
+    },
+    {
+      name: "Products",
+      icon: <InventoryIcon />,
+      path: "/dashboard/products",
+    },
+    {
+      name: "Categories",
+      icon: <CategoryIcon />,
+      path: "/dashboard/categories",
+    },
+    {
+      name: "Inventory",
+      icon: <WarehouseIcon />,
+      path: "/dashboard/inventory",
+    },
+    {
+      name: "Users",
+      icon: <PeopleIcon />,
+      path: "/dashboard/users",
+    },
+    {
+      name: "Orders",
+      icon: <ShoppingCartIcon />,
+      path: "/dashboard/orders",
+    },
+    {
+      name: "Offers",
+      icon: <LocalOfferIcon />,
+      path: "/dashboard/offers",
+    },
   ];
+
+  const filteredMenuItems = menuItems.filter(
+    (item) =>
+      user?.role === "admin" ||
+      item.path !== "/dashboard/users"
+  );
 
   function handleLogout() {
     logout();
     navigate("/login");
   }
 
+  function handleNavigation(path) {
+    navigate(path);
+
+    if (handleClose) {
+      handleClose();
+    }
+  }
+
   return (
     <Box
       sx={{
         width: "250px",
+        minHeight: "100vh",
         backgroundColor: "#081D49",
         color: "white",
         p: 2,
@@ -43,28 +91,47 @@ function AdminSidebar() {
       }}
     >
       <Box sx={{ textAlign: "center", py: 2 }}>
-        <Typography variant="h5" sx={{ color: "#F4BD24", fontWeight: "bold" }}>
+        <Typography
+          variant="h5"
+          sx={{
+            color: "#F4BD24",
+            fontWeight: "bold",
+          }}
+        >
           ABU HATAB
         </Typography>
 
-        <Typography variant="body2">Building Materials</Typography>
+        <Typography variant="body2">
+          Building Materials
+        </Typography>
       </Box>
 
       <Divider sx={{ borderColor: "#ffffff30", my: 2 }} />
 
-      <Typography variant="caption" sx={{ color: "#9CAECF", mb: 2 }}>
-        MANAGEMENT
+      <Typography
+        variant="caption"
+        sx={{ color: "#9CAECF", mb: 2 }}
+      >
+        {user?.role === "admin"
+          ? "ADMIN MANAGEMENT"
+          : "EMPLOYEE MANAGEMENT"}
       </Typography>
 
-      {menuItems.map((item) => (
+      {filteredMenuItems.map((item) => (
         <Button
           key={item.name}
           startIcon={item.icon}
+          onClick={() => handleNavigation(item.path)}
           sx={{
             justifyContent: "flex-start",
-            color: item.name === "Dashboard" ? "#081D49" : "white",
+            color:
+              location.pathname === item.path
+                ? "#081D49"
+                : "white",
             backgroundColor:
-              item.name === "Dashboard" ? "#F4BD24" : "transparent",
+              location.pathname === item.path
+                ? "#F4BD24"
+                : "transparent",
             textTransform: "none",
             mb: 1,
             p: 1.5,
