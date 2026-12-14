@@ -1,8 +1,11 @@
-import { Box, Typography } from "@mui/material";
+
+import { Box, Typography, Drawer, IconButton } from "@mui/material";
+import { useState } from "react";
 
 import AdminSidebar from "../components/AdminSidebar";
 import AdminTopbar from "../components/AdminTopbar";
 import StatisticsCard from "../components/StatisticsCard";
+import ProductsTable from "../components/ProductsTable";
 
 import useAuth from "../Hooks/useAuth";
 import useProducts from "../Hooks/useProducts";
@@ -12,11 +15,14 @@ import InventoryIcon from "@mui/icons-material/Inventory";
 import CategoryIcon from "@mui/icons-material/Category";
 import PeopleIcon from "@mui/icons-material/People";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import ProductsTable from "../components/ProductsTable";
+import MenuIcon from "@mui/icons-material/Menu";
+
 function Dashboard() {
   const { user } = useAuth();
   const { products } = useProducts();
   const { users } = useUsers();
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const customers = users.filter((user) => user.role === "user");
 
@@ -34,17 +40,63 @@ function Dashboard() {
         backgroundColor: "#F2F4F8",
       }}
     >
-      <AdminSidebar />
+      <Box
+        sx={{
+          display: { xs: "none", md: "block" },
+          flexShrink: 0,
+        }}
+      >
+        <AdminSidebar />
+      </Box>
+
+      <Drawer
+        anchor="left"
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        sx={{
+          display: { xs: "block", md: "none" },
+          "& .MuiDrawer-paper": {
+            backgroundColor: "#081D49",
+          },
+        }}
+      >
+        <AdminSidebar />
+      </Drawer>
 
       <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box
+          sx={{
+            display: { xs: "flex", md: "none" },
+            alignItems: "center",
+            gap: 2,
+            backgroundColor: "#081D49",
+            color: "white",
+            px: 2,
+            py: 1,
+          }}
+        >
+          <IconButton
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
+            sx={{ color: "#F4BD24" }}
+          >
+            <MenuIcon />
+          </IconButton>
+
+          <Typography sx={{ fontWeight: "bold" }}>
+            ABU HATAB
+          </Typography>
+        </Box>
+
         <AdminTopbar />
 
-        <Box sx={{ p: 4 }}>
+        <Box sx={{ p: { xs: 2, sm: 3, md: 4 } }}>
           <Typography
             variant="h4"
             sx={{
               color: "#081D49",
               fontWeight: "bold",
+              fontSize: { xs: 24, md: 34 },
             }}
           >
             Welcome, {user?.name}
@@ -56,14 +108,14 @@ function Dashboard() {
 
           <Box
             sx={{
-              mt: 4,
+              mt: { xs: 2, md: 4 },
               display: "grid",
               gridTemplateColumns: {
-                xs: "1fr",
-                sm: "repeat(2, 1fr)",
-                lg: "repeat(4, 1fr)",
+                xs: "repeat(2, minmax(0, 1fr))",
+                sm: "repeat(2, minmax(0, 1fr))",
+                lg: "repeat(4, minmax(0, 1fr))",
               },
-              gap: 3,
+              gap: { xs: 1.5, md: 3 },
             }}
           >
             <StatisticsCard
@@ -94,7 +146,15 @@ function Dashboard() {
               color="#DC2626"
             />
           </Box>
+
+          <Box
+            sx={{
+              width: "100%",
+              overflowX: "auto",
+            }}
+          >
             <ProductsTable />
+          </Box>
         </Box>
       </Box>
     </Box>

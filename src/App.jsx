@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./Navbar";
@@ -18,6 +19,9 @@ import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
 import CartProvider from "./context/CartContext";
 import Cart from "./pages/Cart";
+import Offers from "./pages/Offers";
+import ScrollToTop from "./components/ScrollToTop";
+
 function AppContent() {
   const location = useLocation();
 
@@ -35,9 +39,15 @@ function AppContent() {
         <Route path="/login" element={<Login />} />
 
         <Route path="/register" element={<Register />} />
+
         <Route path="/products" element={<Products />} />
+
         <Route path="/products/:id" element={<ProductDetails />} />
+
         <Route path="/cart" element={<Cart />} />
+
+        <Route path="/offers" element={<Offers />} />
+
         <Route
           path="/dashboard"
           element={
@@ -56,6 +66,7 @@ function AppContent() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <UsersProvider>
         <AuthProvider>
           <ProductsProvider>

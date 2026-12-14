@@ -1,3 +1,4 @@
+
 import {
   AppBar,
   Toolbar,
@@ -9,6 +10,7 @@ import {
   MenuItem,
   InputAdornment,
   IconButton,
+  Badge,
 } from "@mui/material";
 
 import SearchIcon from "@mui/icons-material/Search";
@@ -23,18 +25,20 @@ import { useState } from "react";
 import useAuth from "./Hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import useCart from "./Hooks/useCart";
-import Badge from "@mui/material/Badge";
 import { categories } from "./data/categories";
 import SupportDialog from "./components/SupportDialog";
+
 function Navbar() {
   const [anchorEl, setAnchorEl] = useState(null);
   const [search, setSearch] = useState("");
-const [supportOpen, setSupportOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
+
   const open = Boolean(anchorEl);
 
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { totalQuantity } = useCart();
+
   const handleOpen = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -55,26 +59,47 @@ const [supportOpen, setSupportOpen] = useState(false);
   }
 
   return (
-    
-    <AppBar position="static" sx={{ backgroundColor: "#081D49" }}>
+    <AppBar
+      position="static"
+      sx={{ backgroundColor: "#081D49" }}
+    >
       <Toolbar
         dir="rtl"
         sx={{
           display: "flex",
           flexDirection: "row",
-          justifyContent: "flex-start",
           alignItems: "center",
-          gap: 4,
+          flexWrap: {
+            xs: "wrap",
+            lg: "nowrap",
+          },
+          justifyContent: {
+            xs: "space-between",
+            lg: "flex-start",
+          },
+          gap: {
+            xs: 1,
+            sm: 2,
+            lg: 1.5,
+            xl: 2,
+          },
           py: 1,
-          px: 3,
+          px: {
+            xs: 1,
+            sm: 2,
+            lg: 3,
+          },
         }}
       >
         <Box
           dir="rtl"
+          onClick={() => navigate("/")}
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: 2,
+            gap: { xs: 1, lg: 2 },
+            cursor: "pointer",
+            flexShrink: 0,
           }}
         >
           <Box
@@ -82,8 +107,8 @@ const [supportOpen, setSupportOpen] = useState(false);
             src="/logo.png.webp"
             alt="Abu Hatab Logo"
             sx={{
-              width: 75,
-              height: 75,
+              width: { xs: 45, sm: 60, xl: 75 },
+              height: { xs: 45, sm: 60, xl: 75 },
               borderRadius: "50%",
               objectFit: "cover",
             }}
@@ -96,13 +121,20 @@ const [supportOpen, setSupportOpen] = useState(false);
                 color: "#F4BD24",
                 fontWeight: "bold",
                 fontFamily: "Arial !important",
+                fontSize: { xs: 20, lg: 26, xl: 34 },
                 whiteSpace: "nowrap",
               }}
             >
               أبو حطب
             </Typography>
 
-            <Typography variant="body1" sx={{ color: "white" }}>
+            <Typography
+              variant="body1"
+              sx={{
+                color: "white",
+                fontSize: { xs: 12, lg: 14, xl: 16 },
+              }}
+            >
               لمواد البناء
             </Typography>
           </Box>
@@ -143,7 +175,10 @@ const [supportOpen, setSupportOpen] = useState(false);
             },
           }}
           sx={{
-            width: 480,
+            width: { xs: "100%", lg: "auto" },
+            flex: { xs: "0 0 100%", lg: "1 1 0" },
+            minWidth: 0,
+            order: { xs: 3, lg: 0 },
             backgroundColor: "white",
             borderRadius: 10,
             "& .MuiOutlinedInput-root fieldset": {
@@ -165,6 +200,7 @@ const [supportOpen, setSupportOpen] = useState(false);
             alignItems: "center",
             cursor: "pointer",
             gap: 0.5,
+            flexShrink: 0,
           }}
         >
           <Badge
@@ -188,7 +224,7 @@ const [supportOpen, setSupportOpen] = useState(false);
           <Typography
             sx={{
               color: "#d9d2d2",
-              fontSize: 15,
+              fontSize: { xs: 12, lg: 15 },
               fontWeight: 700,
               fontFamily: "revert",
             }}
@@ -205,17 +241,22 @@ const [supportOpen, setSupportOpen] = useState(false);
               display: "flex",
               flexDirection: "column",
               gap: 0,
-              fontSize: 12,
+              minWidth: 0,
+              px: 0.5,
+              fontSize: { xs: 10, xl: 12 },
               fontWeight: "bold",
-              whiteSpace: "nowrap",
+              maxWidth: { xs: 85, lg: 110 },
+              overflowWrap: "anywhere",
+              flexShrink: 0,
             }}
           >
             <PersonIcon
               sx={{
-                fontSize: 35,
+                fontSize: { xs: 28, lg: 35 },
                 color: "#F4BD24",
               }}
             />
+
             {user.name}
             تسجيل الخروج
           </Button>
@@ -227,17 +268,21 @@ const [supportOpen, setSupportOpen] = useState(false);
               display: "flex",
               flexDirection: "column",
               gap: 0,
+              minWidth: 0,
+              px: 0.5,
               fontSize: 10,
               fontWeight: "bold",
               whiteSpace: "nowrap",
+              flexShrink: 0,
             }}
           >
             <PersonIcon
               sx={{
-                fontSize: 35,
+                fontSize: { xs: 28, lg: 35 },
                 color: "#F4BD24",
               }}
             />
+
             تسجيل الدخول
           </Button>
         )}
@@ -250,55 +295,93 @@ const [supportOpen, setSupportOpen] = useState(false);
             backgroundColor: "#04102B",
             color: "white",
             borderRadius: "50px",
-            px: 3,
+            px: { xs: 1, lg: 1.5, xl: 2 },
             py: 1,
-            gap: 1.5,
+            gap: 1,
+            minWidth: 0,
+            flexShrink: 0,
+            order: { xs: 4, lg: 0 },
             "&:hover": {
               backgroundColor: "#142D58",
             },
           }}
         >
-          <LocationOnOutlinedIcon sx={{ fontSize: 28 }} />
+          <LocationOnOutlinedIcon
+            sx={{ fontSize: { xs: 22, lg: 28 } }}
+          />
 
           <Box sx={{ textAlign: "right" }}>
-            <Typography sx={{ fontSize: 15, fontWeight: "bold" }}>
+            <Typography
+              sx={{
+                fontSize: { xs: 10, lg: 12, xl: 15 },
+                fontWeight: "bold",
+                whiteSpace: "nowrap",
+              }}
+            >
               الأردن - إربد
             </Typography>
 
-            <Typography sx={{ fontSize: 12, color: "#F4BD24" }}>
+            <Typography
+              sx={{
+                fontSize: { xs: 9, lg: 10, xl: 12 },
+                color: "#F4BD24",
+                whiteSpace: "nowrap",
+              }}
+            >
               اضغط لعرض الموقع
             </Typography>
           </Box>
         </Button>
 
-       <Button
-  onClick={() => setSupportOpen(true)}
-  sx={{
-    color: "white",
-    display: "flex",
-    flexDirection: "column",
-    gap: 0.5,
-    fontSize: 13,
-    fontWeight: "bold",
-    whiteSpace: "nowrap",
-  }}
->
-  <TipsAndUpdatesIcon sx={{ fontSize: 28, color: "#F4BD24" }} />
-  احكيلنا مشكلتك
-</Button>
-
         <Button
+          onClick={() => setSupportOpen(true)}
           sx={{
             color: "white",
             display: "flex",
             flexDirection: "column",
             gap: 0.5,
-            fontSize: 13,
+            fontSize: { xs: 10, lg: 11, xl: 13 },
             fontWeight: "bold",
             whiteSpace: "nowrap",
+            minWidth: 0,
+            px: 0.5,
+            flexShrink: 0,
+            order: { xs: 4, lg: 0 },
           }}
         >
-          <LocalOfferOutlinedIcon sx={{ fontSize: 28, color: "#F4BD24" }} />
+          <TipsAndUpdatesIcon
+            sx={{
+              fontSize: 28,
+              color: "#F4BD24",
+            }}
+          />
+
+          احكيلنا مشكلتك
+        </Button>
+
+        <Button
+          onClick={() => navigate("/offers")}
+          sx={{
+            color: "white",
+            display: "flex",
+            flexDirection: "column",
+            gap: 0.5,
+            fontSize: { xs: 10, lg: 11, xl: 13 },
+            fontWeight: "bold",
+            whiteSpace: "nowrap",
+            minWidth: 0,
+            px: 0.5,
+            flexShrink: 0,
+            order: { xs: 4, lg: 0 },
+          }}
+        >
+          <LocalOfferOutlinedIcon
+            sx={{
+              fontSize: 28,
+              color: "#F4BD24",
+            }}
+          />
+
           العروض والخصومات
         </Button>
 
@@ -309,96 +392,105 @@ const [supportOpen, setSupportOpen] = useState(false);
             display: "flex",
             flexDirection: "column",
             gap: 0.5,
-            fontSize: 13,
+            fontSize: { xs: 10, lg: 11, xl: 13 },
             fontWeight: "bold",
             whiteSpace: "nowrap",
+            minWidth: 0,
+            px: 0.5,
+            flexShrink: 0,
+            order: { xs: 4, lg: 0 },
           }}
         >
-          <GridViewIcon sx={{ fontSize: 28, color: "#F4BD24" }} />
+          <GridViewIcon
+            sx={{
+              fontSize: 28,
+              color: "#F4BD24",
+            }}
+          />
+
           الأقسام
         </Button>
 
-      
-<Menu
-  anchorEl={anchorEl}
-  open={open}
-  onClose={handleClose}
-  slotProps={{
-    paper: {
-      sx: {
-        width: 550,
-        maxWidth: "95vw",
-        borderRadius: 3,
-        mt: 1,
-        borderTop: "4px solid #F4BD24",
-        boxShadow: "0 15px 40px rgba(0,0,0,0.2)",
-      },
-    },
-  }}
->
-  <Box
-    sx={{
-      display: "grid",
-      gridTemplateColumns: {
-        xs: "1fr",
-        sm: "repeat(2, 1fr)",
-      },
-      gap: 2,
-      p: 3,
-      direction: "rtl",
-    }}
-  >
-    {categories.map((category) => (
-      <MenuItem
-        key={category.name}
-        onClick={() => {
-          handleClose();
-          navigate(
-            `/products?category=${encodeURIComponent(category.name)}`
-          );
-        }}
-        sx={{
-          p: 2,
-          gap: 2,
-          borderRadius: 2,
-          backgroundColor: "#F7F9FC",
-          border: "1px solid #E5EAF2",
-          whiteSpace: "normal",
-          "&:hover": {
-            backgroundColor: "#FFF1C2",
-          },
-        }}
-      >
-        <Box
-          component="img"
-          src={`/${category.image}`}
-          alt={category.name}
-          sx={{
-            width: 55,
-            height: 55,
-            objectFit: "contain",
-          }}
-        />
-
-        <Typography
-          sx={{
-            color: "#081D49",
-            fontWeight: "bold",
-            fontSize: 14,
+        <Menu
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleClose}
+          slotProps={{
+            paper: {
+              sx: {
+                width: 550,
+                maxWidth: "95vw",
+                borderRadius: 3,
+                mt: 1,
+                borderTop: "4px solid #F4BD24",
+                boxShadow: "0 15px 40px rgba(0,0,0,0.2)",
+              },
+            },
           }}
         >
-          {category.name}
-        </Typography>
-      </MenuItem>
-    ))}
-  </Box>
-</Menu>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: "repeat(2, 1fr)",
+              },
+              gap: 2,
+              p: { xs: 1.5, sm: 3 },
+              direction: "rtl",
+            }}
+          >
+            {categories.map((category) => (
+              <MenuItem
+                key={category.name}
+                onClick={() => {
+                  handleClose();
+                  navigate(
+                    `/products?category=${encodeURIComponent(category.name)}`
+                  );
+                }}
+                sx={{
+                  p: 2,
+                  gap: 2,
+                  borderRadius: 2,
+                  backgroundColor: "#F7F9FC",
+                  border: "1px solid #E5EAF2",
+                  whiteSpace: "normal",
+                  "&:hover": {
+                    backgroundColor: "#FFF1C2",
+                  },
+                }}
+              >
+                <Box
+                  component="img"
+                  src={`/${category.image}`}
+                  alt={category.name}
+                  sx={{
+                    width: 55,
+                    height: 55,
+                    objectFit: "contain",
+                  }}
+                />
 
+                <Typography
+                  sx={{
+                    color: "#081D49",
+                    fontWeight: "bold",
+                    fontSize: 14,
+                  }}
+                >
+                  {category.name}
+                </Typography>
+              </MenuItem>
+            ))}
+          </Box>
+        </Menu>
       </Toolbar>
+
       <SupportDialog
-  open={supportOpen}
-  handleClose={() => setSupportOpen(false)}
-/>
+        open={supportOpen}
+        handleClose={() => setSupportOpen(false)}
+      />
     </AppBar>
   );
 }
