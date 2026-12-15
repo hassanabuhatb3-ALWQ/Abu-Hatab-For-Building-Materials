@@ -10,11 +10,11 @@ import {
   MenuItem,
 } from "@mui/material";
 
-import { categories } from "../data/categories";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import useProducts from "../Hooks/useProducts";
+import useCategories from "../Hooks/useCategories";
 
-function AddProductDialog({ open, handleClose }) {
+function AddProduct({ open, handleClose }) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
@@ -22,6 +22,7 @@ function AddProductDialog({ open, handleClose }) {
   const [image, setImage] = useState("");
 
   const { addProduct } = useProducts();
+  const { categories } = useCategories();
 
   function handleImageChange(e) {
     const file = e.target.files[0];
@@ -52,6 +53,15 @@ function AddProductDialog({ open, handleClose }) {
       !Number.isInteger(Number(stock))
     ) {
       alert("Please enter valid product details");
+      return;
+    }
+
+    const categoryExists = categories.some(
+      (item) => item.name === category
+    );
+
+    if (!categoryExists) {
+      alert("Please select an available category");
       return;
     }
 
@@ -201,4 +211,4 @@ function AddProductDialog({ open, handleClose }) {
   );
 }
 
-export default AddProductDialog;
+export default AddProduct;

@@ -1,4 +1,3 @@
-
 import {
   AppBar,
   Toolbar,
@@ -25,8 +24,9 @@ import { useState } from "react";
 import useAuth from "./Hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import useCart from "./Hooks/useCart";
-import { categories } from "./data/categories";
+import useCategories from "./Hooks/useCategories";
 import Support from "./components/Support";
+
 function Navbar() {
   const [anchorEl, setAnchorEl] = useState(null);
   const [search, setSearch] = useState("");
@@ -37,6 +37,7 @@ function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { totalQuantity } = useCart();
+  const { categories } = useCategories();
 
   const handleOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -462,7 +463,11 @@ function Navbar() {
               >
                 <Box
                   component="img"
-                  src={`/${category.image}`}
+                  src={
+                    category.image.startsWith("data:")
+                      ? category.image
+                      : `/categories/${category.image}`
+                  }
                   alt={category.name}
                   sx={{
                     width: 55,
@@ -486,10 +491,10 @@ function Navbar() {
         </Menu>
       </Toolbar>
 
-    <Support
-  open={supportOpen}
-  handleClose={() => setSupportOpen(false)}
-/>
+      <Support
+        open={supportOpen}
+        handleClose={() => setSupportOpen(false)}
+      />
     </AppBar>
   );
 }

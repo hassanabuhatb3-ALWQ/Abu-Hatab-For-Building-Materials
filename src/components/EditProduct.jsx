@@ -8,14 +8,17 @@ import {
   DialogActions,
   TextField,
   Button,
+  MenuItem,
 } from "@mui/material";
 
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import useProducts from "../Hooks/useProducts";
+import useCategories from "../Hooks/useCategories";
 
-function EditProductDialog({ open, handleClose, product }) {
+function EditProduct({ open, handleClose, product }) {
 
   const { updateProduct } = useProducts();
+  const { categories } = useCategories();
 
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
@@ -30,8 +33,15 @@ function EditProductDialog({ open, handleClose, product }) {
       setPrice(product.price);
       setStock(product.stock);
       setImage(product.image);
+
+      console.log("Product Category:", product.category);
+      console.log("Available Categories:", categories);
+      console.log(
+        "Category Match:",
+        categories.some((item) => item.name === product.category)
+      );
     }
-  }, [product, open]);
+  }, [product, open, categories]);
 
   function handleImageChange(e) {
     const file = e.target.files[0];
@@ -63,6 +73,15 @@ function EditProductDialog({ open, handleClose, product }) {
       !Number.isInteger(Number(stock))
     ) {
       alert("Please enter valid product details");
+      return;
+    }
+
+    const categoryExists = categories.some(
+      (item) => item.name === category
+    );
+
+    if (!categoryExists) {
+      alert("Please select an available category");
       return;
     }
 
@@ -152,12 +171,23 @@ function EditProductDialog({ open, handleClose, product }) {
         />
 
         <TextField
+          select
           label="Category"
-          value={category}
+          value={
+            categories.some((item) => item.name === category)
+              ? category
+              : ""
+          }
           onChange={(e) => setCategory(e.target.value)}
           fullWidth
           margin="normal"
-        />
+        >
+          {categories.map((item) => (
+            <MenuItem key={item.name} value={item.name}>
+              {item.name}
+            </MenuItem>
+          ))}
+        </TextField>
 
         <TextField
           label="Price (JD)"
@@ -210,4 +240,4 @@ function EditProductDialog({ open, handleClose, product }) {
   );
 }
 
-export default EditProductDialog;
+export default EditProduct;

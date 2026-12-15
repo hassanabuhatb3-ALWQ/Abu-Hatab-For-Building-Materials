@@ -1,11 +1,13 @@
-
 import { Box, Typography, Button } from "@mui/material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { useNavigate } from "react-router-dom";
-import { categories } from "../data/categories";
+import useCategories from "../Hooks/useCategories";
+
 const Home = () => {
 
   const navigate = useNavigate();
+
+  const { categories } = useCategories();
 
   return (
     <>
@@ -189,7 +191,11 @@ const Home = () => {
             >
               <Box
                 component="img"
-                src={`/categories/${category.image}`}
+                src={
+                  category.image.startsWith("data:")
+                    ? category.image
+                    : `/categories/${category.image}`
+                }
                 alt={category.name}
                 sx={{
                   width: "100%",

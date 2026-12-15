@@ -1,4 +1,3 @@
-
 import { Box, Typography, Drawer, IconButton } from "@mui/material";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -8,10 +7,13 @@ import AdminTopbar from "../components/AdminTopbar";
 import StatisticsCard from "../components/StatisticsCard";
 import ProductsTable from "../components/ProductsTable";
 import UsersTable from "../components/UsersTable";
+import CategoriesTable from "../components/CategoriesTable";
+import OrdersTable from "../components/OrdersTable";
 
 import useAuth from "../Hooks/useAuth";
 import useProducts from "../Hooks/useProducts";
 import useUsers from "../Hooks/useUsers";
+import useCategories from "../Hooks/useCategories";
 
 import InventoryIcon from "@mui/icons-material/Inventory";
 import CategoryIcon from "@mui/icons-material/Category";
@@ -23,6 +25,7 @@ function Dashboard() {
   const { user } = useAuth();
   const { products } = useProducts();
   const { users } = useUsers();
+  const { categories } = useCategories();
 
   const location = useLocation();
 
@@ -33,12 +36,6 @@ function Dashboard() {
   const customers = users.filter(
     (user) => user.role === "user"
   );
-
-  const categories = [
-    ...new Set(
-      products.map((product) => product.category).filter(Boolean)
-    ),
-  ];
 
   const lowStock = products.filter(
     (product) => product.stock <= 5
@@ -177,6 +174,14 @@ function Dashboard() {
 
             {location.pathname === "/dashboard/products" && (
               <ProductsTable />
+            )}
+
+            {location.pathname === "/dashboard/categories" && (
+              <CategoriesTable />
+            )}
+
+            {location.pathname === "/dashboard/orders" && (
+              <OrdersTable />
             )}
 
             {isAdmin &&
