@@ -1,4 +1,3 @@
-
 import { Box, Typography, Button, Divider } from "@mui/material";
 
 import DashboardIcon from "@mui/icons-material/Dashboard";
@@ -9,6 +8,7 @@ import PeopleIcon from "@mui/icons-material/People";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import LogoutIcon from "@mui/icons-material/Logout";
+import LanguageIcon from "@mui/icons-material/Language";
 
 import useAuth from "../Hooks/useAuth";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -149,6 +149,26 @@ function AdminSidebar({ handleClose }) {
       <Box sx={{ flexGrow: 1 }} />
 
       <Divider sx={{ borderColor: "#ffffff30", my: 2 }} />
+
+      <Button
+        startIcon={<LanguageIcon />}
+        onClick={() => handleNavigation("/")}
+        sx={{
+          backgroundColor: "#F4BD24",
+          color: "#081D49",
+          fontWeight: "bold",
+          justifyContent: "flex-start",
+          textTransform: "none",
+          borderRadius: 2,
+          p: 1.5,
+          mb: 2,
+          "&:hover": {
+            backgroundColor: "#DDAA15",
+          },
+        }}
+      >
+        Back to Website
+      </Button>
 
       <Button
         startIcon={<LogoutIcon />}

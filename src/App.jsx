@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./Navbar";
@@ -12,22 +11,24 @@ import Dashboard from "./pages/Dashboard";
 import AuthProvider from "./context/AuthContext";
 import UsersProvider from "./context/UsersContext";
 import ProductsProvider from "./context/ProductsContext";
+import CategoriesProvider from "./context/CategoriesContext";
+import OffersProvider from "./context/OffersContext";
+import CartProvider from "./context/CartContext";
 
 import ProtectedRoute from "./ProtectedRoute";
 
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
-import CartProvider from "./context/CartContext";
 import Cart from "./pages/Cart";
 import Offers from "./pages/Offers";
 import ScrollToTop from "./components/ScrollToTop";
-import CategoriesProvider from "./context/CategoriesContext";
+
 function AppContent() {
   const location = useLocation();
 
   const isDashboard =
-  location.pathname === "/dashboard" ||
-  location.pathname.startsWith("/dashboard/");
+    location.pathname === "/dashboard" ||
+    location.pathname.startsWith("/dashboard/");
 
   return (
     <>
@@ -69,13 +70,16 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+
       <UsersProvider>
         <AuthProvider>
           <ProductsProvider>
             <CategoriesProvider>
-              <CartProvider>
-                <AppContent />
-              </CartProvider>
+              <OffersProvider>
+                <CartProvider>
+                  <AppContent />
+                </CartProvider>
+              </OffersProvider>
             </CategoriesProvider>
           </ProductsProvider>
         </AuthProvider>

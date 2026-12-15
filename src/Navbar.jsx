@@ -19,6 +19,7 @@ import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import TipsAndUpdatesIcon from "@mui/icons-material/TipsAndUpdates";
 import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined";
 import GridViewIcon from "@mui/icons-material/GridView";
+import DashboardIcon from "@mui/icons-material/Dashboard";
 
 import { useState } from "react";
 import useAuth from "./Hooks/useAuth";
@@ -38,6 +39,10 @@ function Navbar() {
   const navigate = useNavigate();
   const { totalQuantity } = useCart();
   const { categories } = useCategories();
+
+  const isManagement =
+    user?.role === "admin" ||
+    user?.role === "employee";
 
   const handleOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -284,6 +289,34 @@ function Navbar() {
             />
 
             تسجيل الدخول
+          </Button>
+        )}
+
+        {isManagement && (
+          <Button
+            onClick={() => navigate("/dashboard")}
+            sx={{
+              color: "white",
+              display: "flex",
+              flexDirection: "column",
+              gap: 0.5,
+              fontSize: { xs: 10, lg: 11, xl: 13 },
+              fontWeight: "bold",
+              whiteSpace: "nowrap",
+              minWidth: 0,
+              px: 0.5,
+              flexShrink: 0,
+              order: { xs: 4, lg: 0 },
+            }}
+          >
+            <DashboardIcon
+              sx={{
+                fontSize: 28,
+                color: "#F4BD24",
+              }}
+            />
+
+            لوحة التحكم
           </Button>
         )}
 

@@ -9,6 +9,8 @@ import ProductsTable from "../components/ProductsTable";
 import UsersTable from "../components/UsersTable";
 import CategoriesTable from "../components/CategoriesTable";
 import OrdersTable from "../components/OrdersTable";
+import OffersTable from "../components/OffersTable";
+import InventoryTable from "../components/InventoryTable";
 
 import useAuth from "../Hooks/useAuth";
 import useProducts from "../Hooks/useProducts";
@@ -162,12 +164,7 @@ function Dashboard() {
             />
           </Box>
 
-          <Box
-            sx={{
-              width: "100%",
-              overflowX: "auto",
-            }}
-          >
+          <Box sx={{ width: "100%", overflowX: "auto" }}>
             {location.pathname === "/dashboard" && (
               <ProductsTable />
             )}
@@ -180,8 +177,16 @@ function Dashboard() {
               <CategoriesTable />
             )}
 
+            {location.pathname === "/dashboard/inventory" && (
+              <InventoryTable />
+            )}
+
             {location.pathname === "/dashboard/orders" && (
               <OrdersTable />
+            )}
+
+            {location.pathname === "/dashboard/offers" && (
+              <OffersTable />
             )}
 
             {isAdmin &&
